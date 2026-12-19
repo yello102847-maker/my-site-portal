@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="52%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- Subtle inner glow -->
+  <rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4"/>
+  <!-- 2x2 App Portal Grid -->
+  <rect x="106" y="106" width="132" height="132" rx="34" fill="url(#tile)"/>
+  <rect x="274" y="106" width="132" height="132" rx="34" fill="url(#accent)"/>
+  <rect x="106" y="274" width="132" height="132" rx="34" fill="url(#tile)" fill-opacity="0.88"/>
+  <rect x="274" y="274" width="132" height="132" rx="34" fill="url(#tile)" fill-opacity="0.95"/>
+  <!-- Sparkle / plus mark inside top-right tile -->
+  <path d="M340 142 L348 164 L370 172 L348 180 L340 202 L332 180 L310 172 L332 164 Z" fill="#FFFFFF"/>
+  <!-- Link glyph inside top-left tile -->
+  <circle cx="172" cy="172" r="24" fill="none" stroke="#4F46E5" stroke-width="14"/>
+  <circle cx="172" cy="172" r="8" fill="#4F46E5"/>
+</svg>
