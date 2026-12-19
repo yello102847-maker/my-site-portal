@@ -599,15 +599,27 @@
         card.appendChild(createMenuButton(site));
         card.appendChild(iconEl);
 
+        const info = document.createElement('div');
+        info.className = 'tile-info';
+
         const title = document.createElement('div');
         title.className = 'tile-title';
         title.textContent = site.name;
-        card.appendChild(title);
+        info.appendChild(title);
 
         const domain = document.createElement('div');
         domain.className = 'tile-domain';
         domain.textContent = getDisplayHost(site.url);
-        card.appendChild(domain);
+        info.appendChild(domain);
+
+        if (site.memo) {
+          const memo = document.createElement('div');
+          memo.className = 'tile-memo-mobile';
+          memo.textContent = site.memo;
+          info.appendChild(memo);
+        }
+
+        card.appendChild(info);
       } else {
         card.appendChild(iconEl);
 
@@ -1115,9 +1127,8 @@
   }
 
   async function pullPublicGithubIfUnconfigured() {
-    // When opened on a new device without token yet, try reading public portal-data once if only samples exist
-    const hasOnlySamples = sites.length === 0 || sites.every((s) => s.isSample);
-    if (isSyncConfigured() || !hasOnlySamples) return;
+    // When opened without a token, merge latest public portal-data updates on load
+    if (isSyncConfigured()) return;
     try {
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(syncConfig.owner)}/${encodeURIComponent(syncConfig.repo)}/contents/${syncConfig.path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(syncConfig.branch)}`;
       const res = await fetch(apiUrl, {
@@ -1129,9 +1140,15 @@
       if (!data.content) return;
       const remote = JSON.parse(base64ToUtf8(data.content));
       if (Array.isArray(remote.sites) && remote.sites.length > 0) {
-        sites = remote.sites;
-        deletedIds = remote.deletedIds || {};
-        if (remote.title) {
+        const { mergedSites, mergedDel } = mergeSiteLists(
+          sites,
+          remote.sites || [],
+          deletedIds,
+          remote.deletedIds || {}
+        );
+        sites = mergedSites;
+        deletedIds = mergedDel;
+        if (remote.title && (!prefs.title || prefs.title === '내 사이트 포털')) {
           prefs.title = remote.title;
           savePrefs();
           applyPortalTitle();

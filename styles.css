@@ -577,6 +577,15 @@ select {
   font-size: 1.05rem;
 }
 
+.tile-info {
+  width: 100%;
+  min-width: 0;
+}
+
+.tile-memo-mobile {
+  display: none;
+}
+
 .tile-title {
   font-size: 0.88rem;
   font-weight: 680;
@@ -1487,19 +1496,75 @@ select {
   }
 
   .sites-grid.view-launcher {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 10px;
   }
 
   .launcher-tile {
-    padding: 24px 6px 12px;
-    border-radius: 18px;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 13px 44px 13px 14px;
+    gap: 13px;
+    border-radius: 16px;
   }
 
   .launcher-tile .site-icon {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 8px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0;
+  }
+
+  .launcher-tile .site-icon-glyph {
+    font-size: 1.4rem;
+  }
+
+  .launcher-tile .site-icon-glyph.text-2 {
+    font-size: 1.1rem;
+  }
+
+  .launcher-tile .site-icon-glyph.text-3 {
+    font-size: 0.9rem;
+  }
+
+  .launcher-tile .tile-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .launcher-tile .tile-title {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 1;
+  }
+
+  .launcher-tile .tile-domain {
+    margin-top: 0;
+    font-size: 0.77rem;
+  }
+
+  .launcher-tile .tile-memo-mobile {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.77rem;
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .launcher-tile .tile-badges {
+    position: static;
+    order: 2;
+    flex-shrink: 0;
+  }
+
+  .launcher-tile .tile-menu-btn {
+    top: 50%;
+    transform: translateY(-50%);
+    right: 8px;
   }
 
   .sites-grid.view-cards {
