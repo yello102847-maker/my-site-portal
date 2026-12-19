@@ -21,8 +21,68 @@
       "createdAt": 1797683000000,
       "updatedAt": 1797683000000,
       "isSample": false
+    },
+    {
+      "id": "seoryu-auto-writer-1",
+      "name": "서류자동작성기",
+      "url": "https://seoryu-auto-writer.pages.dev/",
+      "type": "mine",
+      "category": "업무 자동화",
+      "memo": "서류 자동 작성 웹앱",
+      "pinned": false,
+      "visits": 0,
+      "icon": {
+        "mode": "custom",
+        "text": "서류",
+        "bgId": "indigo",
+        "customColor": "#4F46E5",
+        "imageData": ""
+      },
+      "createdAt": 1797684900000,
+      "updatedAt": 1797684900000,
+      "isSample": false
+    },
+    {
+      "id": "cleaning-ladder-1",
+      "name": "사다리타기",
+      "url": "https://cleaning-ladder.vercel.app/",
+      "type": "mine",
+      "category": "도구",
+      "memo": "사다리타기 웹앱",
+      "pinned": false,
+      "visits": 0,
+      "icon": {
+        "mode": "custom",
+        "text": "🪜",
+        "bgId": "amber",
+        "customColor": "#D97706",
+        "imageData": ""
+      },
+      "createdAt": 1797684800000,
+      "updatedAt": 1797684800000,
+      "isSample": false
+    },
+    {
+      "id": "solar-weekly-brief-1",
+      "name": "정부사업팀",
+      "url": "https://solar-weekly-brief.pckkpbpb.chatgpt.site/",
+      "type": "others",
+      "category": "참고자료",
+      "memo": "정부사업팀 주간 브리핑 사이트",
+      "pinned": false,
+      "visits": 0,
+      "icon": {
+        "mode": "custom",
+        "text": "정부",
+        "bgId": "sky",
+        "customColor": "#0284C7",
+        "imageData": ""
+      },
+      "createdAt": 1797684700000,
+      "updatedAt": 1797684700000,
+      "isSample": false
     }
   ],
   "deletedIds": {},
-  "updatedAt": 1797683000000
+  "updatedAt": 1797684900000
 }
