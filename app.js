@@ -5,8 +5,17 @@
   const STORAGE_SITES = 'myportal_sites_v1';
   const STORAGE_DELETED = 'myportal_deleted_v1';
   const STORAGE_PREFS = 'myportal_prefs_v1';
-  const STORAGE_SYNC = 'myportal_sync_v1';
+  const STORAGE_SYNC = 'myportal_ghsync_v1';
   const STORAGE_INIT = 'myportal_init_v1';
+
+  const DEFAULT_GH_CONFIG = {
+    owner: 'yello102847-maker',
+    repo: 'my-site-portal',
+    branch: 'portal-data',
+    path: 'data/sites.json',
+    token: '',
+    lastSyncedAt: null,
+  };
 
   // ===== Icon Maker Presets =====
   const EMOJI_PRESETS = [
@@ -98,12 +107,7 @@
     title: '내 사이트 포털',
     sort: 'default',
   };
-  let syncConfig = {
-    url: '',
-    key: '',
-    room: '',
-    lastSyncedAt: null,
-  };
+  let syncConfig = { ...DEFAULT_GH_CONFIG };
 
   let activeTab = 'all';
   let activeCategory = 'all';
@@ -196,14 +200,14 @@
     syncStatusPill: document.getElementById('syncStatusPill'),
     syncStatusDesc: document.getElementById('syncStatusDesc'),
     syncNowBtn: document.getElementById('syncNowBtn'),
-    sbUrlInput: document.getElementById('sbUrlInput'),
-    sbKeyInput: document.getElementById('sbKeyInput'),
-    sbRoomInput: document.getElementById('sbRoomInput'),
+    ghTokenInput: document.getElementById('ghTokenInput'),
+    ghOwnerInput: document.getElementById('ghOwnerInput'),
+    ghRepoInput: document.getElementById('ghRepoInput'),
+    ghBranchInput: document.getElementById('ghBranchInput'),
+    ghPathInput: document.getElementById('ghPathInput'),
     connectSyncBtn: document.getElementById('connectSyncBtn'),
     copyMagicLinkBtn: document.getElementById('copyMagicLinkBtn'),
     disconnectSyncBtn: document.getElementById('disconnectSyncBtn'),
-    copySqlBtn: document.getElementById('copySqlBtn'),
-    supabaseSqlCode: document.getElementById('supabaseSqlCode'),
     exportJsonBtn: document.getElementById('exportJsonBtn'),
     importJsonInput: document.getElementById('importJsonInput'),
     portalTitleInput: document.getElementById('portalTitleInput'),
@@ -1022,9 +1026,24 @@
     e.target.value = '';
   }
 
-  // ===== Supabase Cloud Sync =====
+  // ===== GitHub Cloud Sync (Contents API on portal-data branch) =====
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach((b) => {
+      bin += String.fromCharCode(b);
+    });
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
   function isSyncConfigured() {
-    return Boolean(syncConfig.url && syncConfig.key && syncConfig.room);
+    return Boolean(syncConfig.owner && syncConfig.repo && syncConfig.branch && syncConfig.path && syncConfig.token);
   }
 
   function setSyncDotState(state) {
@@ -1033,22 +1052,24 @@
 
   function updateSyncUI() {
     const connected = isSyncConfigured();
-    el.sbUrlInput.value = syncConfig.url || '';
-    el.sbKeyInput.value = syncConfig.key || '';
-    el.sbRoomInput.value = syncConfig.room || '';
+    el.ghTokenInput.value = syncConfig.token || '';
+    el.ghOwnerInput.value = syncConfig.owner || DEFAULT_GH_CONFIG.owner;
+    el.ghRepoInput.value = syncConfig.repo || DEFAULT_GH_CONFIG.repo;
+    el.ghBranchInput.value = syncConfig.branch || DEFAULT_GH_CONFIG.branch;
+    el.ghPathInput.value = syncConfig.path || DEFAULT_GH_CONFIG.path;
 
-    el.syncStatusPill.textContent = connected ? '☁️ 클라우드 동기화 연결됨' : '로컬 저장 모드';
+    el.syncStatusPill.textContent = connected ? '🐙 GitHub 자동 저장 연결됨' : '로컬 저장 모드';
     el.syncStatusPill.classList.toggle('connected', connected);
 
     if (connected) {
       const last = syncConfig.lastSyncedAt
         ? new Date(syncConfig.lastSyncedAt).toLocaleString('ko-KR')
         : '방금 연결됨';
-      el.syncStatusDesc.textContent = `방 키 ‘${syncConfig.room}’로 PC와 폰이 자동 동기화됩니다. (최근 동기화: ${last})`;
+      el.syncStatusDesc.textContent = `${syncConfig.owner}/${syncConfig.repo} (${syncConfig.branch} 브랜치)에 자동 저장됩니다. (최근 동기화: ${last})`;
       setSyncDotState('connected');
     } else {
       el.syncStatusDesc.textContent =
-        '현재 이 기기에만 저장됩니다. 아래 무료 Supabase를 연결하면 PC와 폰이 실시간으로 동기화됩니다.';
+        'GitHub 토큰을 한 번만 연결하면 모든 사이트 데이터가 내 GitHub 저장소(portal-data 브랜치)에 자동 저장되어 PC와 폰이 실시간 동기화됩니다.';
       setSyncDotState('');
     }
 
@@ -1065,7 +1086,7 @@
       if (!item || !item.id) return;
       const delTs = mergedDel[item.id] || 0;
       const itemTs = item.updatedAt || item.createdAt || 0;
-      if (delTs > itemTs) return; // Deleted more recently
+      if (delTs > itemTs) return;
 
       const prev = map.get(item.id);
       if (!prev || itemTs >= (prev.updatedAt || prev.createdAt || 0)) {
@@ -1076,7 +1097,6 @@
     (localList || []).forEach(ingest);
     (remoteList || []).forEach(ingest);
 
-    // Drop sample items if real items exist from sync
     const merged = Array.from(map.values());
     const hasReal = merged.some((s) => !s.isSample);
     const cleaned = hasReal ? merged.filter((s) => !s.isSample) : merged;
@@ -1084,71 +1104,128 @@
     return { mergedSites: cleaned, mergedDel };
   }
 
-  async function syncWithSupabase(silent = false) {
-    if (!isSyncConfigured()) return false;
-    setSyncDotState('syncing');
+  function stableSnapshot(list, delMap, title) {
+    const sortedSites = [...(list || [])].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    const sortedDelKeys = Object.keys(delMap || {}).sort();
+    const cleanDel = {};
+    sortedDelKeys.forEach((k) => {
+      cleanDel[k] = delMap[k];
+    });
+    return JSON.stringify({ title: title || '내 사이트 포털', sites: sortedSites, deletedIds: cleanDel });
+  }
 
-    const baseUrl = syncConfig.url.replace(/\/+$/, '');
-    const headers = {
-      apikey: syncConfig.key,
-      Authorization: `Bearer ${syncConfig.key}`,
-      'Content-Type': 'application/json',
-    };
-
+  async function pullPublicGithubIfUnconfigured() {
+    // When opened on a new device without token yet, try reading public portal-data once if only samples exist
+    const hasOnlySamples = sites.length === 0 || sites.every((s) => s.isSample);
+    if (isSyncConfigured() || !hasOnlySamples) return;
     try {
-      // 1. Pull remote state
-      const getRes = await fetch(
-        `${baseUrl}/rest/v1/portal_sync?room_key=eq.${encodeURIComponent(syncConfig.room)}&select=payload,updated_at`,
-        { method: 'GET', headers }
-      );
-
-      if (!getRes.ok) {
-        const errText = await getRes.text();
-        throw new Error(`서버 응답 오류 (${getRes.status}): ${errText.slice(0, 120)}`);
-      }
-
-      const rows = await getRes.json();
-      if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
-        const remote = rows[0].payload;
-        const { mergedSites, mergedDel } = mergeSiteLists(
-          sites,
-          remote.sites || [],
-          deletedIds,
-          remote.deletedIds || {}
-        );
-        sites = mergedSites;
-        deletedIds = mergedDel;
-        if (remote.title && (!prefs.title || prefs.title === '내 사이트 포털')) {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(syncConfig.owner)}/${encodeURIComponent(syncConfig.repo)}/contents/${syncConfig.path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(syncConfig.branch)}`;
+      const res = await fetch(apiUrl, {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.content) return;
+      const remote = JSON.parse(base64ToUtf8(data.content));
+      if (Array.isArray(remote.sites) && remote.sites.length > 0) {
+        sites = remote.sites;
+        deletedIds = remote.deletedIds || {};
+        if (remote.title) {
           prefs.title = remote.title;
           savePrefs();
           applyPortalTitle();
         }
+        saveLocalSites(false);
+        render();
       }
+    } catch {
+      // Private repo or offline: silently ignore
+    }
+  }
 
-      // 2. Push merged state back
-      const payload = {
-        sites,
-        deletedIds,
-        title: prefs.title,
-        updatedAt: Date.now(),
-      };
+  async function syncWithGithub(silent = false, forcePush = false, retryCount = 0) {
+    if (!isSyncConfigured()) return false;
+    setSyncDotState('syncing');
 
-      const postRes = await fetch(`${baseUrl}/rest/v1/portal_sync?on_conflict=room_key`, {
-        method: 'POST',
-        headers: {
-          ...headers,
-          Prefer: 'resolution=merge-duplicates,return=minimal',
-        },
-        body: JSON.stringify({
-          room_key: syncConfig.room,
-          payload,
-          updated_at: new Date().toISOString(),
-        }),
+    const encodedPath = syncConfig.path.split('/').map(encodeURIComponent).join('/');
+    const baseApi = `https://api.github.com/repos/${encodeURIComponent(syncConfig.owner)}/${encodeURIComponent(syncConfig.repo)}/contents/${encodedPath}`;
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${syncConfig.token}`,
+      'Content-Type': 'application/json',
+    };
+
+    try {
+      // 1. Pull remote JSON + SHA
+      let remoteSha = null;
+      let remoteSnapshot = null;
+
+      const getRes = await fetch(`${baseApi}?ref=${encodeURIComponent(syncConfig.branch)}`, {
+        method: 'GET',
+        headers,
+        cache: 'no-store',
       });
 
-      if (!postRes.ok) {
-        const errText = await postRes.text();
-        throw new Error(`저장 오류 (${postRes.status}): ${errText.slice(0, 120)}`);
+      if (getRes.status === 200) {
+        const fileData = await getRes.json();
+        remoteSha = fileData.sha;
+        if (fileData.content) {
+          const remote = JSON.parse(base64ToUtf8(fileData.content));
+          remoteSnapshot = stableSnapshot(remote.sites || [], remote.deletedIds || {}, remote.title);
+          const { mergedSites, mergedDel } = mergeSiteLists(
+            sites,
+            remote.sites || [],
+            deletedIds,
+            remote.deletedIds || {}
+          );
+          sites = mergedSites;
+          deletedIds = mergedDel;
+          if (remote.title && (!prefs.title || prefs.title === '내 사이트 포털')) {
+            prefs.title = remote.title;
+            savePrefs();
+            applyPortalTitle();
+          }
+        }
+      } else if (getRes.status !== 404) {
+        const errBody = await getRes.json().catch(() => ({}));
+        throw new Error(errBody.message || `GitHub 응답 오류 (${getRes.status})`);
+      }
+
+      const nextSnapshot = stableSnapshot(sites, deletedIds, prefs.title);
+      const needsPush = forcePush || !remoteSha || nextSnapshot !== remoteSnapshot;
+
+      // 2. Push only if data actually changed (avoids noisy empty commits)
+      if (needsPush) {
+        const payload = {
+          version: 1,
+          title: prefs.title,
+          sites,
+          deletedIds,
+          updatedAt: Date.now(),
+        };
+
+        const body = {
+          message: `Sync portal data (${sites.length} sites)`,
+          content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+          branch: syncConfig.branch,
+        };
+        if (remoteSha) body.sha = remoteSha;
+
+        const putRes = await fetch(baseApi, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body),
+        });
+
+        if (putRes.status === 409 && retryCount < 2) {
+          return syncWithGithub(silent, true, retryCount + 1);
+        }
+
+        if (!putRes.ok) {
+          const errBody = await putRes.json().catch(() => ({}));
+          throw new Error(errBody.message || `GitHub 저장 오류 (${putRes.status})`);
+        }
       }
 
       syncConfig.lastSyncedAt = Date.now();
@@ -1157,12 +1234,12 @@
       updateSyncUI();
       render();
 
-      if (!silent) showToast('☁️ PC·폰 클라우드 동기화 완료!');
+      if (!silent) showToast('🐙 GitHub 데이터 동기화 완료!');
       return true;
     } catch (err) {
-      console.error('Supabase sync error:', err);
+      console.error('GitHub sync error:', err);
       setSyncDotState('');
-      if (!silent) showToast(`동기화 실패: ${err.message}`);
+      if (!silent) showToast(`GitHub 동기화 실패: ${err.message}`);
       return false;
     }
   }
@@ -1170,28 +1247,29 @@
   function scheduleCloudSync() {
     clearTimeout(syncDebounceTimer);
     syncDebounceTimer = setTimeout(() => {
-      syncWithSupabase(true);
+      syncWithGithub(true, true);
     }, 800);
   }
 
   function checkMagicSyncHash() {
-    if (!location.hash.startsWith('#sync=')) return;
+    if (!location.hash.startsWith('#ghsync=')) return;
     try {
-      const encoded = location.hash.slice('#sync='.length);
-      const jsonStr = decodeURIComponent(escape(atob(encoded)));
-      const parsed = JSON.parse(jsonStr);
-      if (parsed.url && parsed.key && parsed.room) {
+      const encoded = location.hash.slice('#ghsync='.length);
+      const parsed = JSON.parse(base64ToUtf8(encoded));
+      if (parsed.owner && parsed.repo && parsed.token) {
         syncConfig = {
-          url: parsed.url,
-          key: parsed.key,
-          room: parsed.room,
+          owner: parsed.owner,
+          repo: parsed.repo,
+          branch: parsed.branch || DEFAULT_GH_CONFIG.branch,
+          path: parsed.path || DEFAULT_GH_CONFIG.path,
+          token: parsed.token,
           lastSyncedAt: null,
         };
         saveSyncConfig();
         history.replaceState(null, '', location.pathname + location.search);
         updateSyncUI();
-        showToast('📱 빠른 연결 링크로 동기화 설정 완료!');
-        syncWithSupabase(false);
+        showToast('📱 빠른 연결 링크로 GitHub 동기화 연결 완료!');
+        syncWithGithub(false, false);
       }
     } catch (err) {
       console.error('Invalid sync hash:', err);
@@ -1448,49 +1526,47 @@
     });
 
     el.connectSyncBtn.addEventListener('click', async () => {
-      const url = el.sbUrlInput.value.trim();
-      const key = el.sbKeyInput.value.trim();
-      const room = el.sbRoomInput.value.trim();
-      if (!url || !key || !room) {
-        showToast('URL, Anon Key, 동기화 방 키를 모두 입력해 주세요.');
+      const token = el.ghTokenInput.value.trim();
+      const owner = el.ghOwnerInput.value.trim() || DEFAULT_GH_CONFIG.owner;
+      const repo = el.ghRepoInput.value.trim() || DEFAULT_GH_CONFIG.repo;
+      const branch = el.ghBranchInput.value.trim() || DEFAULT_GH_CONFIG.branch;
+      const path = el.ghPathInput.value.trim() || DEFAULT_GH_CONFIG.path;
+      if (!token) {
+        showToast('GitHub 토큰(PAT)을 입력해 주세요.');
+        el.ghTokenInput.focus();
         return;
       }
-      syncConfig = { url, key, room, lastSyncedAt: null };
+      syncConfig = { owner, repo, branch, path, token, lastSyncedAt: null };
       saveSyncConfig();
-      const ok = await syncWithSupabase(false);
+      const ok = await syncWithGithub(false, false);
       if (!ok) {
         updateSyncUI();
       }
     });
 
-    el.syncNowBtn.addEventListener('click', () => syncWithSupabase(false));
+    el.syncNowBtn.addEventListener('click', () => syncWithGithub(false, false));
 
     el.disconnectSyncBtn.addEventListener('click', () => {
-      if (!confirm('클라우드 동기화 연결을 해제할까요? (이 기기의 사이트 목록은 유지됩니다)')) return;
-      syncConfig = { url: '', key: '', room: '', lastSyncedAt: null };
+      if (!confirm('GitHub 동기화 연결을 해제할까요? (이 기기의 사이트 목록은 유지됩니다)')) return;
+      syncConfig = { ...DEFAULT_GH_CONFIG };
       saveSyncConfig();
       updateSyncUI();
-      showToast('클라우드 동기화 연결을 해제했어요.');
+      showToast('GitHub 동기화 연결을 해제했어요.');
     });
 
     el.copyMagicLinkBtn.addEventListener('click', () => {
       if (!isSyncConfigured()) return;
       const payload = JSON.stringify({
-        url: syncConfig.url,
-        key: syncConfig.key,
-        room: syncConfig.room,
+        owner: syncConfig.owner,
+        repo: syncConfig.repo,
+        branch: syncConfig.branch,
+        path: syncConfig.path,
+        token: syncConfig.token,
       });
-      const encoded = btoa(unescape(encodeURIComponent(payload)));
-      const magicUrl = `${location.origin}${location.pathname}#sync=${encoded}`;
+      const encoded = utf8ToBase64(payload);
+      const magicUrl = `${location.origin}${location.pathname}#ghsync=${encoded}`;
       navigator.clipboard?.writeText(magicUrl).then(
-        () => showToast('📱 폰 빠른 연결 링크를 복사했어요! 카톡 등으로 폰에 보내 열어보세요.'),
-        () => showToast('복사에 실패했어요.')
-      );
-    });
-
-    el.copySqlBtn.addEventListener('click', () => {
-      navigator.clipboard?.writeText(el.supabaseSqlCode.textContent).then(
-        () => showToast('SQL 코드를 복사했어요!'),
+        () => showToast('📱 폰 빠른 연결 링크 복사 완료! 본인 카톡으로 보내 폰에서 열어보세요.'),
         () => showToast('복사에 실패했어요.')
       );
     });
@@ -1527,7 +1603,7 @@
 
     // Auto-pull when returning to tab (great for mobile <-> PC switching)
     window.addEventListener('focus', () => {
-      if (isSyncConfigured()) syncWithSupabase(true);
+      if (isSyncConfigured()) syncWithGithub(true, false);
     });
   }
 
@@ -1553,7 +1629,9 @@
     registerServiceWorker();
 
     if (isSyncConfigured()) {
-      syncWithSupabase(true);
+      syncWithGithub(true, false);
+    } else {
+      pullPublicGithubIfUnconfigured();
     }
   }
 
