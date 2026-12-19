@@ -1,7 +1,28 @@
 ﻿{
   "version": 1,
   "title": "내 사이트 포털",
-  "sites": [],
+  "sites": [
+    {
+      "id": "land-ledger-web-1",
+      "name": "토지대장 자동화",
+      "url": "https://land-ledger-web.pages.dev/",
+      "type": "mine",
+      "category": "업무 자동화",
+      "memo": "토지(임야)대장 업무 반자동화 도우미 웹앱",
+      "pinned": true,
+      "visits": 0,
+      "icon": {
+        "mode": "custom",
+        "text": "토지",
+        "bgId": "emerald",
+        "customColor": "#059669",
+        "imageData": ""
+      },
+      "createdAt": 1797683000000,
+      "updatedAt": 1797683000000,
+      "isSample": false
+    }
+  ],
   "deletedIds": {},
-  "updatedAt": 0
+  "updatedAt": 1797683000000
 }
