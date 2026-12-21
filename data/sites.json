@@ -12,14 +12,14 @@
       "pinned": true,
       "visits": 0,
       "icon": {
-        "mode": "custom",
-        "text": "토지",
+        "mode": "image",
+        "text": "🗺️",
         "bgId": "emerald",
         "customColor": "#059669",
-        "imageData": ""
+        "imageData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwNTk2NjkiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzNEQzOTkiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIyNSUiIGN5PSIxOCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNzaGVlbikiLz48cG9seWdvbiBwb2ludHM9IjIyLDYwIDUwLDUxIDUwLDk0IDIyLDEwMyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNTAsNTEgNzgsNjAgNzgsMTAzIDUwLDk0IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMTAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI3OCw2MCAxMDYsNTEgMTA2LDk0IDc4LDEwMyIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02NCA3MyBDNjQgNzMgNDUgNTUgNDUgNDEgQTE5IDE5IDAgMSAxIDgzIDQxIEM4MyA1NSA2NCA3MyA2NCA3MyBaIiBmaWxsPSIjZmZmZmZmIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0MSIgcj0iNyIgZmlsbD0iIzA1OTY2OSIvPjwvc3ZnPg=="
       },
       "createdAt": 1797683000000,
-      "updatedAt": 1797683000000,
+      "updatedAt": 1797856001018,
       "isSample": false
     },
     {
@@ -32,14 +32,14 @@
       "pinned": false,
       "visits": 0,
       "icon": {
-        "mode": "custom",
-        "text": "서류",
+        "mode": "image",
+        "text": "📝",
         "bgId": "indigo",
         "customColor": "#4F46E5",
-        "imageData": ""
+        "imageData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0RjQ2RTUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNkI2RDQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIyNSUiIGN5PSIxOCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNzaGVlbikiLz48cGF0aCBkPSJNMzUgMjIgSDY2IEw4NCA0MCBWOTYgQTggOCAwIDAgMSA3NiAxMDQgSDM1IEE4IDggMCAwIDEgMjcgOTYgVjMwIEE4IDggMCAwIDEgMzUgMjIgWiIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjE4IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTY2IDIyIFY0MCBIODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGxpbmUgeDE9IjQwIiB5MT0iNTQiIHgyPSI3MCIgeTI9IjU0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNDAiIHkxPSI2OCIgeDI9IjY1IiB5Mj0iNjgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI0MCIgeTE9IjgyIiB4Mj0iNTUiIHkyPSI4MiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTYzIDEwMSBMNjggODMgTDkzIDU4IEE2IDYgMCAwIDEgMTAyIDY3IEw3NyA5MiBaIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMzNzMwQTMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGxpbmUgeDE9Ijg3IiB5MT0iNjQiIHgyPSI5NiIgeTI9IjczIiBzdHJva2U9IiMzNzMwQTMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
       },
       "createdAt": 1797684900000,
-      "updatedAt": 1797684900000,
+      "updatedAt": 1797856001018,
       "isSample": false
     },
     {
@@ -52,14 +52,34 @@
       "pinned": false,
       "visits": 0,
       "icon": {
-        "mode": "custom",
+        "mode": "image",
         "text": "🪜",
         "bgId": "amber",
         "customColor": "#D97706",
-        "imageData": ""
+        "imageData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNEOTc3MDYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGQkJGMjQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIyNSUiIGN5PSIxOCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNzaGVlbikiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxNCA2NCA2NCkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48bGluZSB4MT0iNDUiIHkxPSIyNSIgeDI9IjQ1IiB5Mj0iMTAzIiBzdHJva2Utd2lkdGg9IjguNSIvPjxsaW5lIHgxPSI4MyIgeTE9IjI1IiB4Mj0iODMiIHkyPSIxMDMiIHN0cm9rZS13aWR0aD0iOC41Ii8+PGxpbmUgeDE9IjQ1IiB5MT0iMzkiIHgyPSI4MyIgeTI9IjM5IiBzdHJva2Utd2lkdGg9IjciLz48bGluZSB4MT0iNDUiIHkxPSI1NS41IiB4Mj0iODMiIHkyPSI1NS41IiBzdHJva2Utd2lkdGg9IjciLz48bGluZSB4MT0iNDUiIHkxPSI3Mi41IiB4Mj0iODMiIHkyPSI3Mi41IiBzdHJva2Utd2lkdGg9IjciLz48bGluZSB4MT0iNDUiIHkxPSI4OSIgeDI9IjgzIiB5Mj0iODkiIHN0cm9rZS13aWR0aD0iNyIvPjwvZz48L3N2Zz4="
       },
       "createdAt": 1797684800000,
-      "updatedAt": 1797684800000,
+      "updatedAt": 1797856001018,
+      "isSample": false
+    },
+    {
+      "id": "news-weather-report-1",
+      "name": "뉴스/날씨 보고",
+      "url": "https://yello102847-maker.github.io/news/",
+      "type": "mine",
+      "category": "정보",
+      "memo": "오늘의 뉴스 요약 및 날씨 보고",
+      "pinned": false,
+      "visits": 0,
+      "icon": {
+        "mode": "image",
+        "text": "📰",
+        "bgId": "violet",
+        "customColor": "#7C3AED",
+        "imageData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3QzNBRUQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFQzQ4OTkiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIyNSUiIGN5PSIxOCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNzaGVlbikiLz48Y2lyY2xlIGN4PSI4OCIgY3k9IjM0IiByPSI5LjUiIGZpbGw9IiNmZmZmZmYiLz48ZyBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48bGluZSB4MT0iODgiIHkxPSIxNyIgeDI9Ijg4IiB5Mj0iMjAiLz48bGluZSB4MT0iMTAyIiB5MT0iMzQiIHgyPSIxMDUiIHkyPSIzNCIvPjxsaW5lIHgxPSI5OCIgeTE9IjI0IiB4Mj0iMTAxIiB5Mj0iMjEiLz48bGluZSB4MT0iNzgiIHkxPSIyNCIgeDI9Ijc1IiB5Mj0iMjEiLz48bGluZSB4MT0iNzQiIHkxPSIzNCIgeDI9IjcxIiB5Mj0iMzQiLz48L2c+PHJlY3QgeD0iMjIiIHk9IjQ1IiB3aWR0aD0iNjgiIGhlaWdodD0iNTciIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUuNSIvPjxwYXRoIGQ9Ik05MCA1OSBIOTggQTYgNiAwIDAgMSAxMDQgNjUgVjk0IEE4IDggMCAwIDEgOTYgMTAyIEg4OCIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjEyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMzMiIHk9IjU2IiB3aWR0aD0iMjIiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjZmZmZmZmIi8+PGxpbmUgeDE9IjYzIiB5MT0iNjAiIHgyPSI3OSIgeTI9IjYwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYzIiB5MT0iNzEiIHgyPSI3OSIgeTI9IjcxIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjMzIiB5MT0iODQiIHgyPSI3OSIgeTI9Ijg0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjMzIiB5MT0iOTMiIHgyPSI2NSIgeTI9IjkzIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
+      },
+      "createdAt": 1797856001018,
+      "updatedAt": 1797856001018,
       "isSample": false
     },
     {
@@ -72,14 +92,14 @@
       "pinned": false,
       "visits": 0,
       "icon": {
-        "mode": "custom",
-        "text": "정부",
+        "mode": "image",
+        "text": "🏛️",
         "bgId": "sky",
         "customColor": "#0284C7",
-        "imageData": ""
+        "imageData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMjg0QzciLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzOEJERjgiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIyNSUiIGN5PSIxOCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNzaGVlbikiLz48cGF0aCBkPSJNMjQgNTEgTDY0IDI1IEwxMDQgNTEgWiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIyNyIgeT0iNTQiIHdpZHRoPSI3NCIgaGVpZ2h0PSI2IiByeD0iMi41IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMzUiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjciIHJ4PSIyIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNTkiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjciIHJ4PSIyIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iODMiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjciIHJ4PSIyIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMjYiIHk9Ijg4IiB3aWR0aD0iNzYiIGhlaWdodD0iNyIgcng9IjIuNSIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjIwIiB5PSI5NiIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjgiIHJ4PSIzIiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+"
       },
       "createdAt": 1797684700000,
-      "updatedAt": 1797684700000,
+      "updatedAt": 1797856001018,
       "isSample": false
     },
     {
@@ -92,14 +112,14 @@
       "pinned": false,
       "visits": 0,
       "icon": {
-        "mode": "custom",
-        "text": "그룹",
-        "bgId": "royal",
-        "customColor": "#1D4ED8",
-        "imageData": ""
+        "mode": "image",
+        "text": "🏢",
+        "bgId": "sunset",
+        "customColor": "#F97316",
+        "imageData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGOTczMTYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFRjQ0NDQiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIyNSUiIGN5PSIxOCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNzaGVlbikiLz48Y2lyY2xlIGN4PSI4OCIgY3k9IjM0IiByPSIxMCIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjkyIi8+PGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGxpbmUgeDE9Ijg4IiB5MT0iMTYiIHgyPSI4OCIgeTI9IjIwIi8+PGxpbmUgeDE9IjEwMiIgeTE9IjM0IiB4Mj0iMTA2IiB5Mj0iMzQiLz48bGluZSB4MT0iOTgiIHkxPSIyNCIgeDI9IjEwMSIgeTI9IjIxIi8+PGxpbmUgeDE9Ijc4IiB5MT0iMjQiIHgyPSI3NSIgeTI9IjIxIi8+PC9nPjxyZWN0IHg9IjI1IiB5PSIzNCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjY4IiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjczIiB5PSI1NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjQ2IiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjg2Ii8+PHJlY3QgeD0iMzUiIHk9IjQ1IiB3aWR0aD0iMTAiIGhlaWdodD0iOSIgcng9IjIiIGZpbGw9IiNGOTczMTYiLz48cmVjdCB4PSI1NSIgeT0iNDUiIHdpZHRoPSIxMCIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iI0Y5NzMxNiIvPjxyZWN0IHg9IjM1IiB5PSI2MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjRjk3MzE2Ii8+PHJlY3QgeD0iNTUiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iOSIgcng9IjIiIGZpbGw9IiNGOTczMTYiLz48cmVjdCB4PSIzNSIgeT0iNzUiIHdpZHRoPSIxMCIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iI0Y5NzMxNiIvPjxyZWN0IHg9IjU1IiB5PSI3NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjRjk3MzE2Ii8+PHJlY3QgeD0iNDQiIHk9Ijg5IiB3aWR0aD0iMTIiIGhlaWdodD0iMTMiIHJ4PSIyIiBmaWxsPSIjRUE1ODBDIi8+PHJlY3QgeD0iODMiIHk9IjY2IiB3aWR0aD0iMTAiIGhlaWdodD0iOSIgcng9IjIiIGZpbGw9IiNFRjQ0NDQiLz48cmVjdCB4PSI4MyIgeT0iODEiIHdpZHRoPSIxMCIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iI0VGNDQ0NCIvPjwvc3ZnPg=="
       },
       "createdAt": 1797855700908,
-      "updatedAt": 1797855700908,
+      "updatedAt": 1797856001018,
       "isSample": false
     },
     {
@@ -112,17 +132,17 @@
       "pinned": false,
       "visits": 0,
       "icon": {
-        "mode": "custom",
-        "text": "카드",
+        "mode": "image",
+        "text": "💳",
         "bgId": "teal",
         "customColor": "#0D9488",
-        "imageData": ""
+        "imageData": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwRDk0ODgiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyREQ0QkYiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIyNSUiIGN5PSIxOCUiIHI9IjcwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0idXJsKCNzaGVlbikiLz48cmVjdCB4PSIxOSIgeT0iMzQiIHdpZHRoPSI5MCIgaGVpZ2h0PSI2MCIgcng9IjExIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMTgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHJlY3QgeD0iMTkiIHk9IjQ3IiB3aWR0aD0iOTAiIGhlaWdodD0iMTIiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIzMSIgeT0iNjgiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNCIgcng9IjMiIGZpbGw9IiNmZmZmZmYiLz48bGluZSB4MT0iNTgiIHkxPSI3NiIgeDI9Ijc3IiB5Mj0iNzYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI4NSIgeTE9Ijc2IiB4Mj0iOTciIHkyPSI3NiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
       },
       "createdAt": 1797855700909,
-      "updatedAt": 1797855700909,
+      "updatedAt": 1797856001018,
       "isSample": false
     }
   ],
   "deletedIds": {},
-  "updatedAt": 1797855700909
+  "updatedAt": 1797856001018
 }
