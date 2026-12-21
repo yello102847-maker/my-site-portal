@@ -1,4 +1,4 @@
-﻿{
+{
   "version": 1,
   "title": "내 사이트 포털",
   "sites": [
@@ -81,8 +81,48 @@
       "createdAt": 1797684700000,
       "updatedAt": 1797684700000,
       "isSample": false
+    },
+    {
+      "id": "grandsunsp-groupware-1",
+      "name": "그랜드썬 그룹웨어",
+      "url": "https://grandsunsp-groupware.vercel.app/",
+      "type": "others",
+      "category": "업무",
+      "memo": "그랜드썬 그룹웨어 사이트",
+      "pinned": false,
+      "visits": 0,
+      "icon": {
+        "mode": "custom",
+        "text": "그룹",
+        "bgId": "royal",
+        "customColor": "#1D4ED8",
+        "imageData": ""
+      },
+      "createdAt": 1797855700908,
+      "updatedAt": 1797855700908,
+      "isSample": false
+    },
+    {
+      "id": "corporate-card-1",
+      "name": "법인카드",
+      "url": "https://didrhkdehfdl.github.io/-/",
+      "type": "others",
+      "category": "업무",
+      "memo": "법인카드 사이트",
+      "pinned": false,
+      "visits": 0,
+      "icon": {
+        "mode": "custom",
+        "text": "카드",
+        "bgId": "teal",
+        "customColor": "#0D9488",
+        "imageData": ""
+      },
+      "createdAt": 1797855700909,
+      "updatedAt": 1797855700909,
+      "isSample": false
     }
   ],
   "deletedIds": {},
-  "updatedAt": 1797684900000
+  "updatedAt": 1797855700909
 }
